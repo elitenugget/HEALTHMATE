@@ -1,0 +1,800 @@
+/* HEALTHMATE 화면의 색상, 배치 및 반응형 스타일을 정의합니다. */
+/* 테마 전체에서 공통으로 사용하는 색상, 글꼴, 배경, 테두리 변수입니다. */
+:root {
+  font-family: Pretendard, "Noto Sans KR", "Segoe UI", sans-serif;
+  color: #233044;
+  background: #f4f7fb;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  --primary: #1469d8;
+  --primary-dark: #0a4d96;
+  --primary-soft: #eaf3ff;
+  --surface: #ffffff;
+  --surface-soft: #f7f9fc;
+  --border: #dbe3ee;
+  --text: #233044;
+  --muted: #68768a;
+  --danger: #c93636;
+  --shadow: 0 12px 30px rgba(32, 67, 112, 0.09);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f4f7fb;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+/* 상단 헤더 영역을 구성합니다. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  color: #fff;
+  background: linear-gradient(135deg, #1268d7, #07529f);
+  box-shadow: 0 6px 18px rgba(10, 77, 150, 0.2);
+}
+
+/* 브랜드와 프로필 배치를 정리합니다. */
+.site-header__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 0.9rem 0;
+}
+
+/* 서비스 로고와 이름을 표시하는 영역입니다. */
+.site-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #fff;
+}
+
+.site-brand:hover {
+  color: #fff;
+  text-decoration: none;
+}
+
+.site-brand__mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border-radius: 13px;
+  color: var(--primary-dark);
+  background: #fff;
+  font-size: 1.3rem;
+  font-weight: 900;
+}
+
+.site-brand strong,
+.site-brand small {
+  display: block;
+}
+
+.site-brand strong {
+  letter-spacing: 0.04em;
+}
+
+.site-brand small {
+  margin-top: 0.1rem;
+  color: #dcecff;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.profile-link {
+  padding: 0.55rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.88rem;
+}
+
+.profile-link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.13);
+  text-decoration: none;
+}
+
+/* 주요 건강 관리 메뉴의 정렬과 배경을 설정합니다. */
+.main-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+  overflow-x: auto;
+  padding: 0 1rem;
+  background: #084a87;
+  scrollbar-width: thin;
+}
+
+.main-navigation a {
+  flex: 0 0 auto;
+  padding: 0.8rem 1rem;
+  color: #eaf4ff;
+  font-size: 0.9rem;
+}
+
+.main-navigation a:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.12);
+  text-decoration: none;
+}
+
+/* AI 상담을 열고 닫는 버튼의 위치와 모양을 지정합니다. */
+.ai-chat-toggle {
+  position: fixed;
+  right: 1.25rem;
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 101;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.8rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 8px 24px rgba(10, 77, 150, 0.28);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ai-chat-toggle:hover {
+  background: var(--primary-dark);
+}
+
+.ai-chat-toggle__icon {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.19);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+/* AI 상담창의 위치, 크기와 외형을 지정합니다. */
+.ai-chat-panel {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 5.6rem;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  width: min(450px, calc(100vw - 2.5rem));
+  height: min(690px, calc(100vh - 7rem));
+  height: min(690px, calc(100dvh - 7rem));
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 16px 48px rgba(32, 67, 112, 0.24);
+}
+
+.ai-chat-panel[hidden] {
+  display: none;
+}
+
+.ai-chat-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.65rem 1rem;
+  background: var(--primary-dark);
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.ai-chat-panel__close {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-size: 1.45rem;
+  cursor: pointer;
+}
+
+/* 상담 서비스 iframe이 패널 안에서 차지하는 공간을 지정합니다. */
+.ai-chat-panel__frame {
+  display: block;
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  border: 0;
+}
+
+.ai-chat-toggle:focus-visible,
+.ai-chat-panel__close:focus-visible {
+  outline: 3px solid #8bc4ff;
+  outline-offset: 3px;
+}
+
+/* 화면 너비에 맞춰 배치와 간격을 조정하는 반응형 스타일입니다. */
+@media (max-width: 600px) {
+  .ai-chat-toggle {
+    right: 0.75rem;
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+
+  .ai-chat-panel {
+    right: 0.75rem;
+    bottom: 5rem;
+    width: calc(100vw - 1.5rem);
+    height: calc(100vh - 6rem);
+    height: calc(100dvh - 6rem);
+  }
+}
+
+/* 공통 콘텐츠 영역의 너비와 내부 여백을 설정합니다. */
+.app-content {
+  width: min(1180px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2rem 0 4rem;
+}
+
+main,
+section {
+  min-width: 0;
+}
+
+.app-content > section,
+.app-content > main > section,
+.app-content > main > header,
+.app-content > form {
+  margin-bottom: 1.25rem;
+}
+
+.app-content > section,
+.app-content > main > section {
+  padding: clamp(1.1rem, 2.5vw, 2rem);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+h1,
+h2,
+h3 {
+  color: #17263a;
+  line-height: 1.3;
+}
+
+h1 {
+  margin: 0 0 0.55rem;
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+}
+
+h3 {
+  margin: 0 0 0.65rem;
+}
+
+p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+section > p:first-of-type {
+  margin-top: 0;
+}
+
+section > p:has(a) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+section > p:has(a) a,
+form button,
+button[type="submit"] {
+  display: inline-flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 1rem;
+  border: 0;
+  border-radius: 10px;
+  color: #fff;
+  background: var(--primary);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+section > p:has(a) a:hover,
+form button:hover,
+button[type="submit"]:hover {
+  color: #fff;
+  background: var(--primary-dark);
+  text-decoration: none;
+}
+
+form {
+  display: grid;
+  gap: 0.9rem;
+  max-width: 720px;
+  padding: clamp(1rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface-soft);
+}
+
+form p {
+  margin: 0;
+}
+
+label {
+  display: grid;
+  gap: 0.4rem;
+  color: #34445a;
+  font-size: 0.92rem;
+  font-weight: 750;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.68rem 0.8rem;
+  border: 1px solid #bdc9d8;
+  border-radius: 9px;
+  color: var(--text);
+  background: #fff;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--primary);
+  outline: 3px solid rgba(20, 105, 216, 0.15);
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+section:has(> table) {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+  font-size: 0.9rem;
+}
+
+th,
+td {
+  padding: 0.78rem 0.85rem;
+  border-bottom: 1px solid #e8edf4;
+  text-align: left;
+  white-space: nowrap;
+}
+
+th {
+  color: #eff7ff;
+  background: #0d5cab;
+  font-size: 0.82rem;
+}
+
+tbody tr:hover {
+  background: #f1f7ff;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+dl {
+  display: grid;
+  grid-template-columns: minmax(120px, 0.35fr) 1fr;
+  max-width: 760px;
+  margin: 1rem 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: #fff;
+}
+
+dt,
+dd {
+  margin: 0;
+  padding: 0.78rem 1rem;
+  border-bottom: 1px solid #e8edf4;
+}
+
+dt {
+  color: #44556d;
+  background: var(--surface-soft);
+  font-weight: 800;
+}
+
+dd {
+  color: var(--text);
+}
+
+dt:last-of-type,
+dd:last-of-type {
+  border-bottom: 0;
+}
+
+main > header {
+  padding: 1.7rem 0 0.6rem;
+}
+
+main > header p {
+  max-width: 650px;
+}
+
+main section > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.9rem;
+  padding: 0;
+  list-style: none;
+}
+
+main section > ul > li,
+main section > article {
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--surface-soft);
+}
+
+.water-intake__heading,
+.water-intake__records-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.water-intake__heading h1,
+.water-intake h2,
+.water-intake__summary p {
+  margin: 0;
+}
+
+.water-intake__heading a {
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+}
+
+.water-intake__heading a:hover {
+  background: var(--primary-dark);
+  color: #fff;
+}
+
+.water-intake__filters {
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+
+.water-intake__filters label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.water-intake__filters input {
+  width: 5rem;
+}
+
+.water-intake__dates {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 1rem 0;
+}
+
+.water-intake__dates button,
+.water-intake__dates input {
+  min-height: 42px;
+  width: auto;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.water-intake__dates button:not(:disabled):hover {
+  background: var(--primary-soft);
+}
+
+.water-intake__summary {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-soft);
+  text-align: center;
+}
+
+.water-intake__summary h2,
+.water-intake__summary p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.water-intake__summary strong {
+  color: var(--primary-dark);
+  font-size: 1.6rem;
+}
+
+.water-intake__quick {
+  margin-top: 1rem;
+}
+
+.water-intake__quick h2,
+.water-intake__records h2 {
+  font-size: 1rem;
+}
+
+.water-intake__quick > div {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.water-intake__quick a {
+  padding: 0.8rem 0.25rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.water-intake__quick a:hover {
+  background: var(--primary-soft);
+}
+
+.water-intake__records {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.water-intake__records-heading {
+  margin-bottom: 0.7rem;
+}
+
+.water-intake__records-heading time {
+  color: var(--muted);
+}
+
+.water-intake__records table {
+  min-width: 0;
+}
+
+.water-intake__records th {
+  background: var(--surface-soft);
+  color: var(--muted);
+}
+
+.water-intake__records td:last-child,
+.water-intake__records th:last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.water-intake__records td:last-child a:last-child {
+  margin-left: 0.4rem;
+  color: var(--danger);
+}
+
+
+.body-measurement-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.body-measurement-heading h1 {
+  margin: 0;
+}
+
+.body-measurement-heading a {
+  padding: 0.65rem 1rem;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-weight: 800;
+}
+
+.body-measurement-heading a:hover {
+  background: var(--primary-dark);
+  text-decoration: none;
+}
+
+/* 최근 신체 측정값 카드의 배치를 설정합니다. */
+.body-measurement-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.body-measurement-summary > div {
+  display: grid;
+  gap: 0.4rem;
+  padding: clamp(0.5rem, 2vw, 0.9rem);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.body-measurement-summary span {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.body-measurement-summary strong {
+  color: var(--primary);
+  font-size: clamp(1rem, 3vw, 1.4rem);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 검색 및 조회 입력창의 배치와 간격을 설정합니다. */
+.food-toolbar {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(150px, 220px);
+  gap: 0.75rem;
+  margin: 1.1rem 0;
+}
+
+.food-result-count {
+  margin: 0.5rem 0;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+/* 카드 목록의 가로 배치와 간격을 설정합니다. */
+.food-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+
+/* 각 음식 또는 기록 카드의 테두리와 여백을 설정합니다. */
+.food-card {
+  display: grid;
+  gap: 0.65rem;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: #fff;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+}
+
+.food-card h2 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+
+.food-card__meta,
+.food-card__nutrition {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.food-card__meta span,
+.food-card__nutrition span {
+  padding: 0.28rem 0.55rem;
+  border-radius: 999px;
+  color: #42536a;
+  background: var(--primary-soft);
+  font-size: 0.8rem;
+}
+
+.food-card__detail {
+  justify-self: start;
+  margin-top: auto;
+}
+
+/* 화면 너비에 맞춰 배치와 간격을 조정하는 반응형 스타일입니다. */
+@media (max-width: 720px) {
+  .site-header__top {
+    width: min(100% - 1rem, 1180px);
+  }
+
+  .profile-link {
+    padding: 0.45rem 0.7rem;
+  }
+
+  .main-navigation {
+    justify-content: flex-start;
+  }
+
+  .app-content {
+    width: min(100% - 1rem, 1180px);
+    padding-top: 1rem;
+  }
+
+  .app-content > section,
+  .app-content > main > section {
+    border-radius: 13px;
+  }
+
+  .food-toolbar {
+    grid-template-columns: 1fr;
+  }
+
+  dl {
+    grid-template-columns: 1fr;
+  }
+
+  dt {
+    border-bottom: 0;
+  }
+}

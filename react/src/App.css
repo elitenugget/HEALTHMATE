@@ -1,0 +1,65 @@
+/* HEALTHMATE 화면의 색상, 배치 및 반응형 스타일을 정의합니다. */
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+
+
+.food-card-grid:has(> .food-card--catalog) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr));
+}
+
+.food-card--catalog {
+  position: relative;
+  grid-template-rows: auto auto auto auto 1fr;
+  min-height: 250px;
+  padding: 1rem;
+}
+
+.food-card__heading {
+  min-height: 2rem;
+  padding-right: 2.4rem;
+  overflow-wrap: anywhere;
+}
+
+.food-card--catalog .food-favorite {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.65rem;
+  padding: 0;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 0;
+  background: none;
+  color: #606b7a;
+  font-size: 1.65rem;
+  cursor: pointer;
+}
+
+.food-card--catalog .food-favorite[aria-pressed="true"] { color: #c58a00; }
+.food-favorite:focus-visible { outline: 2px solid #1763b4; }
+.food-favorite-error { display: block; color: #9c2525; font-size: 0.8rem; }
+.food-card__serving { margin: 0; font-size: 0.88rem; }
+.food-card__calories { margin: 0; font-size: 1.55rem; color: #145ca5; font-weight: 750; }
+.food-card__calories span { font-size: 0.85rem; }
+.food-card--catalog .food-card__macros {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.6rem 0;
+  border: 0;
+  border-block: 1px solid #dce6f2;
+  border-radius: 0;
+  background: transparent;
+}
+.food-card__macros dt, .food-card__macros dd { margin: 0; padding: 0; border: 0; background: none; }
+.food-card__macros dt { font-size: 0.78rem; }
+.food-card__macros dd { font-size: 0.93rem; font-weight: 650; }
+.food-card__links { align-self: end; display: flex; flex-wrap: wrap; gap: 0.6rem; font-size: 0.88rem; }
+.food-search-form .food-switch { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.food-search-form .food-switch button { color: #145ca5; background: #eaf2fb; }
+.food-search-form .food-switch button[aria-pressed="true"] { color: #fff; background: #145ca5; }
+.food-pagination { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; margin-top: 1rem; }
